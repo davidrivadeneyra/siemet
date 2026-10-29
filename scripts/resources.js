@@ -15,7 +15,7 @@ export function initResources(root) {
 
     const pdfIcon = document.createElement("img");
     pdfIcon.className = "resource-card__pdf-icon";
-    pdfIcon.src = "/assets/icons/pdf-color.svg";
+    pdfIcon.src = `${window.siemetTheme?.assetBase ?? "/assets"}/icons/pdf-color.svg`;
     pdfIcon.alt = "";
     pdfIcon.setAttribute("aria-hidden", "true");
     currentIcon.replaceWith(pdfIcon);

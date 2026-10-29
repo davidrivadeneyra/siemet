@@ -9,37 +9,12 @@ export function initProducts(root) {
   const panels = [...root.querySelectorAll("[data-products-panel]")];
   const heading = root.querySelector("[data-products-heading]");
   const description = root.querySelector("[data-products-description]");
+  const family = root.querySelector("[data-products-family]");
   const filters = root.querySelector("[data-products-filters]");
   const filterButtons = [...root.querySelectorAll("[data-products-filter]")];
   const steelCards = [...root.querySelectorAll('[data-products-panel="steel"] [data-product-group]')];
   const productCards = [...root.querySelectorAll(".product-card")];
   const modal = document.querySelector("[data-product-modal]");
-
-  productCards.forEach((card) => {
-    const trigger = card.querySelector(".product-card__link");
-    if (!trigger || trigger.closest(".product-card__actions")) return;
-
-    const labelNode = [...trigger.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
-    if (labelNode) labelNode.textContent = "Ver más ";
-
-    const actions = document.createElement("div");
-    actions.className = "product-card__actions";
-    trigger.before(actions);
-    actions.append(trigger);
-
-    const downloadButton = document.createElement("button");
-    downloadButton.className = "product-card__download";
-    downloadButton.type = "button";
-    downloadButton.dataset.noScramble = "";
-    downloadButton.setAttribute("aria-label", `Descargar ficha de ${card.querySelector(".heading")?.textContent.trim() ?? "este producto"}`);
-    downloadButton.innerHTML = `
-      <svg class="lucide lucide-file-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5Z" /><polyline points="14 2 14 8 20 8" /><path d="M12 18v-6" /><path d="m9 15 3 3 3-3" /></svg>
-      <span>Descargar ficha</span>
-      <svg class="lucide lucide-download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
-    `;
-    actions.append(downloadButton);
-    downloadButton.addEventListener("click", (event) => event.stopPropagation());
-  });
 
   let currentFilter = filterButtons.find((button) => button.classList.contains("is-current"))?.dataset.productsFilter ?? "postes";
 
@@ -68,6 +43,7 @@ export function initProducts(root) {
       panel.hidden = panel.dataset.productsPanel !== category;
     });
     if (heading && selectedTab?.dataset.productsTitle) heading.textContent = selectedTab.dataset.productsTitle;
+    if (family && selectedTab?.dataset.productsTitle) family.textContent = selectedTab.dataset.productsTitle;
     if (description && selectedTab?.dataset.productsDescriptionCopy) {
       description.textContent = selectedTab.dataset.productsDescriptionCopy;
     }

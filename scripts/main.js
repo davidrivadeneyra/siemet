@@ -1,4 +1,4 @@
-import { initClientWall } from "./clients.js";
+import { initClientWall } from "./clients.js?v=horizontal-3";
 import { renderSharedComponents } from "./components/shared-components.js";
 import { initFaq } from "./faq.js";
 import { initGallery } from "./gallery.js";
@@ -7,7 +7,7 @@ import { initIndustries } from "./industries.js";
 import { initPageTransition } from "./page-transition.js";
 import { initProcess } from "./process.js";
 import { initProjectCta } from "./project-cta.js";
-import { initProducts } from "./products.js";
+import { initProducts } from "./products.js?v=paper-catalog-1";
 import { initProjectCard } from "./projects.js";
 import { initResources } from "./resources.js";
 import { initScrambleTextHovers } from "./scramble-text.js";

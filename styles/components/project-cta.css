@@ -8,6 +8,8 @@
   position: relative;
   display: flex;
   width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
   height: 80vh;
   min-height: 32rem;
   align-items: flex-end;

@@ -136,3 +136,6 @@
     font-size: var(--font-size-description-regular);
   }
 }
+
+/* Los heros ya no utilizan líneas decorativas laterales. */
+.page-hero__content > .diagonal-lines { display: none; }

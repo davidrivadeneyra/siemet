@@ -1,5 +1,6 @@
 .container {
   width: calc(100% - (2 * var(--page-gutter)));
+  max-width: var(--container-max-width);
   margin-inline: auto;
 }
 

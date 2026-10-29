@@ -1,143 +1,74 @@
 import { scrambleText } from "./scramble-text.js";
 
-const LOOP_DELAY = 1.5;
-const ANIMATION_DURATION = 0.9;
 const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-function shuffleArray(items) {
-  const shuffled = items.slice();
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
-  }
-
-  return shuffled;
-}
-
 export function initClientWall(root) {
-  const cards = [...root.querySelectorAll("[data-client-card]")];
-  const gsap = window.gsap;
-  const ScrollTrigger = window.ScrollTrigger;
+  const wall = root.querySelector("[data-client-wall-list]");
+  const cards = [...(wall?.querySelectorAll("[data-client-card]") ?? [])];
+  if (!wall || cards.length < 2 || wall.dataset.sliderReady) return;
+  wall.dataset.sliderReady = "true";
 
-  if (cards.length < 2 || !gsap) return;
-  if (window.matchMedia(MOTION_QUERY).matches) return;
+  const track = document.createElement("div");
+  track.className = "clients__track";
+  cards.forEach((card) => track.appendChild(card));
+  wall.appendChild(track);
 
-  let order = [];
-  let orderIndex = 0;
-  let isAnimating = false;
-  let isInView = false;
+  wall.addEventListener("pointerover", (event) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const card = event.target.closest("[data-client-card]");
+    if (!card || card.contains(event.relatedTarget)) return;
+    scrambleText(card.querySelector("[data-client-label]"));
+  });
 
-  function resetOrder() {
-    order = shuffleArray(cards.map((_, index) => index));
-    orderIndex = 0;
-  }
-
-  function nextPair() {
-    if (orderIndex + 1 >= order.length) resetOrder();
-    const first = order[orderIndex];
-    const second = order[orderIndex + 1];
-    orderIndex += 2;
-    return [first, second];
-  }
-
-  function cloneTarget(target) {
-    const clone = target.cloneNode(true);
-    clone.querySelector("img")?.setAttribute("loading", "lazy");
-    return clone;
-  }
-
-  function swapTarget(card, sourceTarget) {
-    const parent = card.querySelector("[data-client-target-parent]");
-    const current = parent?.querySelector("[data-client-target]");
-    const label = card.querySelector("[data-client-label]");
-
-    if (!parent || !current) return [];
-
-    const incoming = cloneTarget(sourceTarget);
-    const incomingName = incoming.dataset.clientName ?? "";
-    gsap.set(incoming, { yPercent: 50, autoAlpha: 0 });
-    parent.appendChild(incoming);
-
-    if (label && incomingName) {
-      scrambleText(label, incomingName, { duration: ANIMATION_DURATION * 1000, speed: 1.2 });
-    }
-
-    return [
-      gsap.to(current, {
-        yPercent: -50,
-        autoAlpha: 0,
-        duration: ANIMATION_DURATION,
-        ease: "expo.inOut",
-        onComplete: () => current.remove(),
-      }),
-      gsap.to(incoming, {
-        yPercent: 0,
-        autoAlpha: 1,
-        duration: ANIMATION_DURATION,
-        delay: 0.1,
-        ease: "expo.inOut",
-      }),
-    ];
-  }
-
-  function swapNext() {
-    if (isAnimating) return;
-
-    const [firstIndex, secondIndex] = nextPair();
-    const firstCard = cards[firstIndex];
-    const secondCard = cards[secondIndex];
-    const firstTarget = firstCard.querySelector("[data-client-target]");
-    const secondTarget = secondCard.querySelector("[data-client-target]");
-
-    if (!firstTarget || !secondTarget) return;
-
-    const firstSource = cloneTarget(firstTarget);
-    const secondSource = cloneTarget(secondTarget);
-    isAnimating = true;
-
-    const tweens = [...swapTarget(firstCard, secondSource), ...swapTarget(secondCard, firstSource)];
-    Promise.all(tweens.map((tween) => tween.then())).finally(() => {
-      isAnimating = false;
-    });
-  }
-
-  resetOrder();
-  const timeline = gsap.timeline({ paused: true, repeat: -1, repeatDelay: LOOP_DELAY });
-  timeline.call(swapNext);
+  const preference = window.matchMedia(MOTION_QUERY);
+  let animation;
+  let inView = true;
 
   function syncPlayback() {
-    if (isInView && !document.hidden) timeline.play();
-    else timeline.pause();
+    const paused = document.hidden || !inView || wall.contains(document.activeElement);
+    if (paused) animation?.pause();
+    else animation?.play();
   }
 
-  if (ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.create({
-      trigger: root,
-      start: "top bottom",
-      end: "bottom top",
-      onEnter: () => {
-        isInView = true;
-        syncPlayback();
-      },
-      onLeave: () => {
-        isInView = false;
-        syncPlayback();
-      },
-      onEnterBack: () => {
-        isInView = true;
-        syncPlayback();
-      },
-      onLeaveBack: () => {
-        isInView = false;
-        syncPlayback();
-      },
-    });
-  } else {
-    isInView = true;
+  function rebuild() {
+    const phase = animation ? (Number(animation.currentTime) / animation.effect.getTiming().duration) % 1 : 0;
+    animation?.cancel();
+    animation = undefined;
+    track.querySelectorAll("[data-client-clone]").forEach((clone) => clone.remove());
+    const columns = window.matchMedia("(max-width: 47.99rem)").matches ? 2 : window.matchMedia("(max-width: 61.99rem)").matches ? 3 : 5;
+    const cardWidth = columns === 5 ? Math.min(wall.clientWidth / columns, 280) : wall.clientWidth / columns;
+    track.style.setProperty("--client-card-width", `${cardWidth}px`);
+    if (preference.matches || !track.animate || !cardWidth) return;
+
+    const distance = cardWidth * cards.length;
+    // Repeat enough logos to cover the viewport even with a short client list.
+    const repetitions = Math.ceil(wall.clientWidth / distance) + 1;
+    for (let repeat = 0; repeat < repetitions; repeat += 1) {
+      cards.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.dataset.clientClone = "true";
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+        track.appendChild(clone);
+      });
+    }
+    animation = track.animate(
+      [{ transform: "translateX(0)" }, { transform: `translateX(-${distance}px)` }],
+      { duration: distance / 40 * 1000, iterations: Infinity, easing: "linear" },
+    );
+    animation.currentTime = phase * distance / 40 * 1000;
     syncPlayback();
   }
 
+  new ResizeObserver(rebuild).observe(wall);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncPlayback();
+    }).observe(wall);
+  }
+  ["focusin", "focusout"].forEach((event) => wall.addEventListener(event, syncPlayback));
   document.addEventListener("visibilitychange", syncPlayback);
+  preference.addEventListener("change", rebuild);
+  rebuild();
 }

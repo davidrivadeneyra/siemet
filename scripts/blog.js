@@ -3,6 +3,7 @@ import { scrambleText } from "./scramble-text.js";
 
 const arrowIcon = `<svg class="lucide lucide-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>`;
 const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
+const resolveThemeAsset = (path) => path.replace(/^\/assets/, window.siemetTheme?.assetBase ?? "/assets");
 
 const formatDate = (date) =>
   new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
@@ -12,7 +13,7 @@ const categoryKey = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g
 const renderCard = (post) => `
   <article class="blog-card" data-blog-card data-categories="${post.categories.map(categoryKey).join(" ")}">
     <a class="blog-card__media" href="${getPostUrl(post)}" aria-label="Leer ${post.title}" data-no-scramble>
-      <img src="${post.image}" alt="${post.imageAlt}" loading="lazy" />
+      <img src="${resolveThemeAsset(post.image)}" alt="${post.imageAlt}" loading="lazy" />
     </a>
     <div class="blog-card__body">
       <p class="blog-card__category eyebrow"><span class="eyebrow__marker" aria-hidden="true"></span>${post.categories[0]}</p>
@@ -95,7 +96,7 @@ function initBlogPost() {
   document.querySelector("[data-post-breadcrumb]").textContent = post.title;
   document.querySelector("[data-post-date]").textContent = formatDate(post.date);
   const hero = document.querySelector("[data-post-hero-image]");
-  hero.src = post.image;
+  hero.src = resolveThemeAsset(post.image);
   hero.alt = post.imageAlt;
 
   document.querySelector("[data-post-tags]").innerHTML = post.categories.map((category) => `<span># ${category}</span>`).join("");

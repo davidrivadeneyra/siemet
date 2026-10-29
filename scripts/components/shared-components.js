@@ -4,6 +4,10 @@ const chevronIcon = `
   </svg>
 `;
 
+const themeAssetBase = window.siemetTheme?.assetBase ?? "/assets";
+
+const resolveThemeMarkup = (markup) => markup.replaceAll('"/assets/', `"${themeAssetBase}/`);
+
 const navigationItems = [
   ["nosotros", "Nosotros", "/nosotros/"],
   ["soluciones", "Soluciones", "/soluciones/"],
@@ -240,7 +244,7 @@ const createProjectCta = () => `
 
 const replacePlaceholder = (placeholder, markup) => {
   const template = document.createElement("template");
-  template.innerHTML = markup.trim();
+  template.innerHTML = resolveThemeMarkup(markup.trim());
   placeholder.replaceWith(template.content);
 };
 

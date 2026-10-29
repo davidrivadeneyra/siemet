@@ -12,7 +12,19 @@ export function initHeroSlideshow(root) {
   const previousButton = root.querySelector('[data-slideshow="previous"]');
   const nextButton = root.querySelector('[data-slideshow="next"]');
 
-  if (slides.length < 2) return;
+  if (slides.length < 2) {
+    const video = slides[0]?.querySelector("video");
+    if (video) {
+      const preference = window.matchMedia(MOTION_QUERY);
+      const syncVideo = () => {
+        if (preference.matches) video.pause();
+        else video.play().catch(() => {});
+      };
+      preference.addEventListener("change", syncVideo);
+      syncVideo();
+    }
+    return;
+  }
 
   let currentIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains("is-current")));
   let isAnimating = false;

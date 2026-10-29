@@ -11,6 +11,7 @@ body {
   align-items: center;
   justify-content: space-between;
   width: calc(100% - 6rem);
+  max-width: var(--container-max-width);
   min-height: 4.0625rem;
   padding: 0.875rem 0.875rem 0.875rem 1.25rem;
   border-radius: 0.625rem;
@@ -161,7 +162,7 @@ body {
 .hero__veil {
   z-index: -2;
   background: var(--color-title);
-  opacity: 0.42;
+  opacity: 0.15;
 }
 
 .hero__content {
@@ -399,7 +400,7 @@ body {
 .trajectory__marquee {
   width: calc(100% + (2 * var(--page-gutter)));
   margin-inline: calc(-1 * var(--page-gutter));
-  overflow: hidden;
+  overflow: visible;
 }
 
 .trajectory__marquee-track,
@@ -778,12 +779,11 @@ body {
 }
 
 .client-logo__target {
-  position: absolute;
-  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  will-change: transform, opacity;
+  width: 100%;
+  height: 100%;
 }
 
 .client-logo img {
@@ -1124,4 +1124,27 @@ body {
   .trajectory__marquee-group[aria-hidden="true"] {
     display: none;
   }
+}
+
+/* Cifras compartidas por todos los slides del hero. */
+.hero { flex-direction: column; justify-content: space-between; gap: 3rem; height: auto; min-height: max(100svh, 42rem); padding-bottom: 4rem; }
+.hero__slider-controller[hidden] { display: none; }
+.hero__stats { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; width: 100%; }
+.hero-stat { display: flex; flex-direction: column; gap: 0; }
+.hero-stat p { margin: 0; color: var(--color-white); }
+.hero-stat__value { font-size: 2rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.hero-stat__label { font-size: 1.0625rem; line-height: 1.5; }
+@media (max-width: 47.99rem) {
+  .hero { min-height: max(100svh, 44rem); padding-bottom: 2rem; }
+  .hero__stats { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .hero-stat { flex: 0 0 auto; }
+  .hero-stat__value { font-size: 1.5rem; }
+}
+
+/* Slider infinito de clientes; conserva el tamaño de las tarjetas por breakpoint. */
+.clients__wall { display: block; overflow: visible; }
+.clients__track { display: flex; width: max-content; }
+.clients__track > .client-card { flex: 0 0 var(--client-card-width); width: var(--client-card-width); max-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  .clients__wall { overflow-x: auto; }
 }

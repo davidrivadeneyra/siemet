@@ -4,6 +4,8 @@ export const blogCategories = [
   "Calidad y mantenimiento",
 ];
 
+const homeUrl = globalThis.window?.siemetTheme?.homeUrl ?? "";
+
 export const blogPosts = [
   {
     slug: "cuando-una-estructura-metalica-requiere-evaluacion-reforzamiento-o-reemplazo",
@@ -121,4 +123,6 @@ export const blogPosts = [
 export const getBlogPost = (slug) =>
   blogPosts.find((post) => post.slug === slug || post.sourceSlug === slug) || blogPosts[0];
 
-export const getPostUrl = (post) => `/blog/post/?slug=${encodeURIComponent(post.slug)}`;
+export const getPostUrl = (post) => globalThis.window?.siemetTheme
+  ? `${homeUrl}/${encodeURIComponent(post.slug)}/`
+  : `/blog/post/?slug=${encodeURIComponent(post.slug)}`;

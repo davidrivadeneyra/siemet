@@ -18,6 +18,11 @@ Crear una web corporativa para SIEMET completamente personalizada. La primera ve
 - Todo cambio de tamaños, colores o configuración tipográfica deberá actualizarse también en `design-system.html`, dentro de Fundamentos y componentes.
 - Se podrán incorporar View Transitions como mejora progresiva entre páginas.
 
+## Ancho de contenido
+
+- Los contenedores de contenido y el navbar tienen un ancho máximo de 1280px y se centran horizontalmente.
+- Los fondos de sección siguen ocupando todo el ancho; se conservan los márgenes responsive en pantallas menores.
+
 ## Páginas principales
 
 - Home
@@ -35,7 +40,7 @@ Crear una web corporativa para SIEMET completamente personalizada. La primera ve
 - El bloque de contenido se posiciona en la zona superior izquierda del hero, nunca alineado al borde inferior.
 - En desktop y tablet se utiliza un padding de `128px` en el eje vertical y `64px` en el eje horizontal.
 - En mobile, el inicio vertical del contenido se calcula sumando la altura del header y una separación de `40px`; el gutter lateral es de `20px`.
-- El patrón de líneas diagonales se ubica a la izquierda del bloque completo de contenido.
+- Los hero no muestran líneas diagonales laterales.
 - Dentro del bloque, el breadcrumb aparece primero y el título inmediatamente debajo, con una separación de `24px`.
 - Cuando el hero incluye descripción o CTA, ambos se colocan debajo del título dentro de `.page-hero__main`; esta ampliación no cambia la alineación superior del bloque.
 - Las páginas de Blog y los posts deben respetar esta misma posición, aunque adapten el ancho del contenido a la longitud del título.
@@ -178,6 +183,11 @@ Al convertir el frontend en un tema de WordPress, el cliente podrá editar desde
 - **Preguntas frecuentes:** pregunta y respuesta de cada elemento.
 
 La estructura visual, los componentes, el comportamiento responsive y las animaciones permanecerán definidos en el tema. WordPress administrará únicamente el contenido y el orden de los elementos correspondientes.
+
+## Slideshow del Home
+
+- Las cifras de Paper se muestran al pie de todos los slides: + 480 proyectos realizados, + 1,400 estructuras fabricadas y 10 años de trayectoria desde 2016.
+- El bloque completo de flechas, contador y temporizador se oculta por defecto. Se activa globalmente en Hero del Home → Control general. La reproducción automática continúa sin controles visibles.
 
 ## View Transitions
 
