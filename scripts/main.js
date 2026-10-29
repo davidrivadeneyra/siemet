@@ -2,7 +2,7 @@ import { initClientWall } from "./clients.js?v=horizontal-3";
 import { renderSharedComponents } from "./components/shared-components.js";
 import { initFaq } from "./faq.js";
 import { initGallery } from "./gallery.js";
-import { initHeroSlideshow } from "./hero-slideshow.js";
+import { initHeroSlideshow, initHeroStats } from "./hero-slideshow.js";
 import { initIndustries } from "./industries.js";
 import { initPageTransition } from "./page-transition.js";
 import { initProcess } from "./process.js";
@@ -21,6 +21,7 @@ initPageTransition();
 const smoothScroll = initSmoothScroll();
 
 document.querySelectorAll('[data-slideshow="wrap"]').forEach(initHeroSlideshow);
+document.querySelectorAll("[data-home-hero-stats]").forEach(initHeroStats);
 document.querySelectorAll("[data-client-wall]").forEach(initClientWall);
 document.querySelectorAll("[data-faq]").forEach(initFaq);
 document.querySelectorAll("[data-gallery]").forEach(initGallery);

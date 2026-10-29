@@ -1133,6 +1133,7 @@ body {
 .hero-stat { display: flex; flex-direction: column; gap: 0; }
 .hero-stat p { margin: 0; color: var(--color-white); }
 .hero-stat__value { font-size: 2rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+[data-home-hero-stats] .hero-stat__value { font-family: var(--font-mono); }
 .hero-stat__label { font-size: 1.0625rem; line-height: 1.5; }
 @media (max-width: 47.99rem) {
   .hero { min-height: max(100svh, 44rem); padding-bottom: 2rem; }

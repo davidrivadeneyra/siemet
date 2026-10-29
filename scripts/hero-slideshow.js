@@ -3,6 +3,24 @@ import { scrambleText } from "./scramble-text.js";
 const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const AUTOPLAY_DELAY = 10000;
 
+export function initHeroStats(root) {
+  const values = [...root.querySelectorAll(".hero-stat__value")];
+  if (!values.length || window.matchMedia(MOTION_QUERY).matches || !("IntersectionObserver" in window)) return;
+
+  // Keep the final values available to assistive technology during the scramble.
+  values.forEach((value) => value.setAttribute("aria-label", value.textContent.trim()));
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    values.forEach((value, index) => {
+      window.setTimeout(() => scrambleText(value), index * 120);
+    });
+  }, { threshold: 0.5 });
+
+  // Measure the text with its final font before the animation locks its width.
+  document.fonts.ready.then(() => observer.observe(root));
+}
+
 export function initHeroSlideshow(root) {
   const slides = [...root.querySelectorAll('[data-slideshow="slide"]')];
   const copies = [...root.querySelectorAll('[data-slideshow="copy"]')];
