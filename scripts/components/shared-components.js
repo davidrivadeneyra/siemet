@@ -14,7 +14,6 @@ const navigationItems = [
   ["productos", "Productos", "/productos/"],
   ["recursos", "Recursos", "/recursos/"],
   ["proyectos", "Proyectos", "/proyectos/"],
-  ["contacto", "Contacto", "#contacto"],
   ["blog", "Blog", "/blog/"],
 ];
 
@@ -31,7 +30,7 @@ const createHeader = (activePage) => `
     </a>
     <div class="site-header__menu">
       <nav class="site-nav" aria-label="Navegación principal">${createNavigationLinks(activePage)}</nav>
-      <a class="button button--primary site-header__cta" href="https://wa.me/51942676263?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20con%20SIEMET." target="_blank" rel="noopener noreferrer">Cotiza un proyecto</a>
+      <a class="button button--primary site-header__cta" href="https://wa.me/51942676263?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20con%20SIEMET." target="_blank" rel="noopener noreferrer">Contacto</a>
     </div>
     <details class="mobile-menu">
       <summary aria-label="Abrir menú">
