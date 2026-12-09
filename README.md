@@ -38,3 +38,4 @@ tema propio de WordPress. Los tokens iniciales provienen del archivo de Figma
 locales que Figma denomina `Blue/600` se exponen como `--color-blue-600` y
 `--color-blue-600-bright` para evitar referencias ambiguas en el código.
 # siemet
+# siemet-wordpress
